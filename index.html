@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리의 결혼식 플래너</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF7F2;
+  --ivory: #F2EDE4;
+  --ivory2: #EDE5D8;
+  --rose: #B5685A;
+  --rose-light: #F5EAE7;
+  --rose-mid: #CE9088;
+  --rose-dark: #8A4A3E;
+  --gold: #A8844A;
+  --gold-light: #F8F2E4;
+  --gold-mid: #C9A96E;
+  --ink: #1C1510;
+  --ink70: #4A3C34;
+  --ink50: #7A6A60;
+  --ink30: #A89890;
+  --border: #DDD4C8;
+  --border-light: #EDE7DF;
+  --white: #FFFFFF;
+  --green: #3E7057;
+  --green-light: #E4F0EA;
+  --amber: #A06820;
+  --amber-light: #F8EDD8;
+  --red: #B53A3A;
+  --red-light: #F8E8E8;
+  --blue: #3A5FA0;
+  --blue-light: #E4EAF6;
+  --shadow-sm: 0 1px 8px rgba(28,21,16,.06);
+  --shadow-md: 0 4px 20px rgba(28,21,16,.09);
+  --shadow-lg: 0 8px 40px rgba(28,21,16,.13);
+  --r: 14px;
+  --r-sm: 8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;line-height:1.5}
+
+/* ── HEADER ── */
+.hdr{background:var(--white);border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:62px;position:sticky;top:0;z-index:200;box-shadow:var(--shadow-sm)}
+.hdr-brand{display:flex;align-items:center;gap:12px}
+.hdr-logo{width:36px;height:36px;background:var(--rose-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.hdr-title{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:500;letter-spacing:.03em;color:var(--ink)}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.hdr-couple{display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--rose-light);border-radius:20px;font-size:13px;font-weight:500;color:var(--rose-dark);cursor:pointer;border:1px solid var(--rose-mid)}
+.hdr-notif{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;position:relative}
+.notif-dot{width:8px;height:8px;background:var(--rose);border-radius:50%;position:absolute;top:6px;right:6px;border:1.5px solid var(--white)}
+
+/* ── NAV ── */
+.nav{background:var(--white);border-bottom:1px solid var(--border);display:flex;padding:0 32px;gap:0;overflow-x:auto}
+.nav::-webkit-scrollbar{display:none}
+.ntab{padding:16px 22px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink30);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:6px}
+.ntab.on{color:var(--rose);border-bottom-color:var(--rose)}
+.ntab:hover:not(.on){color:var(--ink70)}
+.ntab-badge{background:var(--rose);color:#fff;border-radius:10px;font-size:10px;padding:1px 6px;font-weight:600}
+
+/* ── LAYOUT ── */
+.page{max-width:1120px;margin:0 auto;padding:28px 24px 60px}
+.screen{display:none;animation:fadeUp .25s ease}
+.screen.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CARD ── */
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--border-light);box-shadow:var(--shadow-sm);padding:22px 24px;margin-bottom:16px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink50)}
+.card-action{font-size:12px;color:var(--rose);cursor:pointer;font-weight:500;border:none;background:none;padding:4px 8px;border-radius:6px;transition:background .2s}
+.card-action:hover{background:var(--rose-light)}
+.sec-title{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:400;color:var(--ink);margin-bottom:20px}
+
+/* ── HOME ── */
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.home-col{display:flex;flex-direction:column;gap:16px}
+
+/* Dday */
+.dday-big{font-family:'Noto Serif KR',serif;font-size:30px;font-weight:300;color:var(--ink);margin-bottom:16px}
+.dday-row{display:flex;gap:10px;flex-wrap:wrap}
+.dday-tile{flex:1;min-width:100px;border:1px solid var(--border);border-radius:10px;padding:14px 12px;text-align:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.dday-tile::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,rgba(181,104,90,.06));pointer-events:none}
+.dday-tile.main{background:var(--rose-light);border-color:var(--rose-mid)}
+.dday-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.dday-ev{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink50);margin-bottom:3px}
+.dday-dt{font-size:11px;color:var(--ink50);margin-bottom:6px}
+.dday-num{font-family:'Noto Serif KR',serif;font-size:30px;font-weight:500;color:var(--rose);line-height:1}
+.dday-tile.main .dday-num{font-size:38px}
+.dday-plus{width:60px;border:1.5px dashed var(--border);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--ink30);font-size:11px;padding:14px 8px;transition:all .2s;flex-shrink:0}
+.dday-plus:hover{border-color:var(--rose);color:var(--rose)}
+.dday-plus-icon{font-size:22px;line-height:1}
+
+/* Budget bar */
+.budget-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink50);margin-bottom:4px}
+.budget-amt{font-family:'Noto Serif KR',serif;font-size:24px;font-weight:400;color:var(--ink);margin-bottom:14px}
+.bar-wrap{height:12px;background:var(--ivory2);border-radius:6px;overflow:hidden;margin-bottom:10px;position:relative}
+.bar-fill{height:100%;border-radius:6px;transition:width 1s ease}
+.bar-fill.green{background:linear-gradient(90deg,#3E7057,#62A882)}
+.bar-fill.amber{background:linear-gradient(90deg,#A06820,#D4A04A)}
+.bar-fill.red{background:linear-gradient(90deg,#B53A3A,#D46060)}
+.budget-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink50);margin-bottom:16px}
+.budget-cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.budget-cat{background:var(--ivory);border-radius:8px;padding:10px 12px;cursor:pointer;border:1px solid var(--border-light);transition:all .2s}
+.budget-cat:hover{border-color:var(--rose-mid)}
+.bc-label{font-size:11px;color:var(--ink50);margin-bottom:2px}
+.bc-amt{font-size:14px;font-weight:500;color:var(--ink)}
+.bc-bar{height:3px;background:var(--border);border-radius:2px;margin-top:6px;overflow:hidden}
+.bc-fill{height:100%;border-radius:2px}
+.btn-outline{width:100%;padding:11px;border:1.5px solid var(--border);border-radius:var(--r-sm);background:transparent;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--ink50);cursor:pointer;transition:all .2s;text-transform:uppercase}
+.btn-outline:hover{border-color:var(--rose);color:var(--rose)}
+
+/* Quick checklist */
+.qcl-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-light);cursor:pointer;transition:background .15s;border-radius:6px;padding:10px 6px}
+.qcl-row:last-of-type{border-bottom:none}
+.qcl-row:hover{background:var(--cream)}
+.chk{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.chk.done{background:var(--green);border-color:var(--green)}
+.chk.done::after{content:'✓';font-size:11px;color:#fff}
+.qcl-text{flex:1;font-size:14px;color:var(--ink)}
+.qcl-text.done{text-decoration:line-through;color:var(--ink30)}
+.badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500;letter-spacing:.02em;white-space:nowrap}
+.badge-done{background:var(--green-light);color:var(--green)}
+.badge-todo{background:var(--amber-light);color:var(--amber)}
+.badge-urg{background:var(--red-light);color:var(--red)}
+.badge-soon{background:var(--blue-light);color:var(--blue)}
+.addrow{display:flex;align-items:center;gap:8px;padding:10px 6px;cursor:pointer;color:var(--ink30);font-size:13px;border-radius:6px;transition:all .2s}
+.addrow:hover{color:var(--rose);background:var(--rose-light)}
+
+/* Upcoming events */
+.ev-timeline{display:flex;flex-direction:column;gap:0}
+.ev-item{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border-light)}
+.ev-item:last-child{border-bottom:none}
+.ev-date-col{width:48px;flex-shrink:0;text-align:center}
+.ev-month{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink50)}
+.ev-day{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:400;line-height:1;color:var(--ink)}
+.ev-dot-col{display:flex;flex-direction:column;align-items:center;gap:0}
+.ev-dot{width:10px;height:10px;border-radius:50%;background:var(--rose-mid);flex-shrink:0;margin-top:6px}
+.ev-line{width:1.5px;flex:1;background:var(--border-light);margin-top:4px}
+.ev-body{flex:1;padding-bottom:4px}
+.ev-title{font-size:14px;font-weight:500;color:var(--ink)}
+.ev-sub{font-size:12px;color:var(--ink50);margin-top:2px}
+.ev-tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+
+/* ── BUDGET SCREEN ── */
+.budget-sub-nav{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.stab{padding:8px 18px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);color:var(--ink50);background:transparent;letter-spacing:.04em;transition:all .2s;font-family:'Noto Sans KR',sans-serif}
+.stab.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.bpanel{display:none}
+.bpanel.on{display:block;animation:fadeUp .2s ease}
+
+/* joint account */
+.joint-card{background:linear-gradient(135deg,var(--rose-dark),var(--rose));border-radius:var(--r);padding:24px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden;cursor:pointer}
+.joint-card::before{content:'💍';position:absolute;right:-10px;top:-10px;font-size:80px;opacity:.15}
+.joint-lbl{font-size:11px;letter-spacing:.1em;opacity:.8;margin-bottom:6px}
+.joint-bal{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:400}
+.joint-meta{font-size:12px;opacity:.7;margin-top:8px}
+.joint-row{display:flex;justify-content:space-between;margin-top:16px}
+.joint-side{text-align:center}
+.joint-side-lbl{font-size:10px;opacity:.7;margin-bottom:4px}
+.joint-side-amt{font-size:16px;font-weight:500}
+
+/* person cards */
+.person-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.person-card{border:1px solid var(--border);border-radius:var(--r);padding:18px;transition:all .2s}
+.person-card:hover{border-color:var(--rose-mid);box-shadow:var(--shadow-md)}
+.person-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.person-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.person-name{font-size:15px;font-weight:500}
+.person-role{font-size:11px;color:var(--ink50);margin-top:1px}
+.person-total-lbl{font-size:11px;color:var(--ink50);margin-bottom:2px}
+.person-total{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:400;color:var(--ink);margin-bottom:10px}
+.person-bars{display:flex;flex-direction:column;gap:8px}
+.pb-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.pb-lbl{width:70px;color:var(--ink50);font-size:11px;flex-shrink:0}
+.pb-bar{flex:1;height:6px;background:var(--border-light);border-radius:3px;overflow:hidden}
+.pb-fill{height:100%;border-radius:3px}
+.pb-amt{font-size:11px;color:var(--ink70);width:70px;text-align:right;flex-shrink:0}
+
+/* bank links */
+.bank-item{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--border);border-radius:var(--r-sm);cursor:pointer;margin-bottom:8px;transition:all .2s;background:var(--white)}
+.bank-item:hover{border-color:var(--rose-mid);box-shadow:var(--shadow-sm)}
+.bank-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0}
+.bank-name{flex:1;font-size:14px;font-weight:500}
+.bank-status{font-size:11px;padding:3px 8px;border-radius:10px}
+.bank-link{font-size:12px;color:var(--rose);cursor:pointer;font-weight:500}
+
+/* donut */
+.chart-wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.donut-svg-wrap{position:relative;width:130px;height:130px;flex-shrink:0}
+.donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.donut-pct{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:400}
+.donut-sub{font-size:10px;color:var(--ink50);letter-spacing:.06em}
+.legend-list{flex:1;min-width:160px}
+.leg-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px;color:var(--ink70);cursor:pointer;border-radius:6px;padding:5px 6px;transition:background .15s}
+.leg-row:hover{background:var(--cream)}
+.leg-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.leg-label{flex:1}
+.leg-pct{font-size:12px;color:var(--ink50);margin-right:4px}
+.leg-amt{font-size:12px;font-weight:500;color:var(--ink)}
+
+/* spending timeline */
+.tl-item{display:flex;gap:14px;margin-bottom:4px}
+.tl-date{width:42px;flex-shrink:0;text-align:right}
+.tl-mon{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink50)}
+.tl-day{font-family:'Noto Serif KR',serif;font-size:20px;line-height:1;color:var(--ink)}
+.tl-line-col{display:flex;flex-direction:column;align-items:center}
+.tl-dot2{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:4px;border:2px solid var(--white)}
+.tl-vline{width:2px;flex:1;background:var(--border-light);margin-top:2px;min-height:30px}
+.tl-content{flex:1;padding-bottom:16px}
+.tl-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+.tl-ttl{font-size:14px;font-weight:500;color:var(--ink)}
+.tl-ico{font-size:18px}
+.tl-desc{font-size:12px;color:var(--ink50)}
+.tl-amount{font-size:14px;font-weight:600;color:var(--red);margin-top:3px}
+.tl-cat{font-size:11px;color:var(--ink30);margin-top:2px}
+
+/* add expense form */
+.exp-form{background:var(--ivory);border-radius:var(--r-sm);padding:16px;border:1px solid var(--border-light)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink50)}
+.form-input{padding:9px 12px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--white);font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--ink);outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--rose-mid)}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A6A60' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+
+/* ── CHECKLIST SCREEN ── */
+.cl-filter{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.filt{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);color:var(--ink50);background:transparent;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+.filt.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.cl-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.cl-stat{background:var(--white);border:1px solid var(--border-light);border-radius:10px;padding:14px;text-align:center}
+.cl-stat-num{font-family:'Noto Serif KR',serif;font-size:26px;font-weight:400;color:var(--ink)}
+.cl-stat-label{font-size:11px;color:var(--ink50);margin-top:2px;letter-spacing:.04em}
+.cl-stat.done-stat .cl-stat-num{color:var(--green)}
+.cl-stat.urg-stat .cl-stat-num{color:var(--red)}
+
+.phase-block{margin-bottom:14px;border-radius:var(--r);overflow:hidden;border:1px solid var(--border-light)}
+.phase-hdr{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--ivory);cursor:pointer;user-select:none;transition:background .2s}
+.phase-hdr:hover{background:var(--ivory2)}
+.phase-icon{font-size:16px}
+.phase-name{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;flex:1;color:var(--ink)}
+.phase-progress{font-size:12px;color:var(--ink50)}
+.phase-chev{color:var(--ink30);font-size:12px;transition:transform .2s}
+.phase-chev.open{transform:rotate(180deg)}
+.phase-body{background:var(--white)}
+
+.task-row{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border-light);transition:background .15s;cursor:default}
+.task-row:last-child{border-bottom:none}
+.task-row:hover{background:var(--cream)}
+.task-chk{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border);flex-shrink:0;margin-top:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.task-chk.done{background:var(--green);border-color:var(--green)}
+.task-chk.done::after{content:'✓';font-size:10px;color:#fff}
+.task-body{flex:1}
+.task-name{font-size:14px;font-weight:500;color:var(--ink)}
+.task-name.done{text-decoration:line-through;color:var(--ink30)}
+.task-meta{display:flex;gap:10px;margin-top:5px;flex-wrap:wrap}
+.task-meta-item{font-size:11px;color:var(--ink50);display:flex;align-items:center;gap:3px}
+.task-note{font-size:12px;color:var(--ink50);margin-top:5px;padding:7px 10px;background:var(--ivory);border-radius:6px;border-left:3px solid var(--rose-mid)}
+.task-actions{display:flex;gap:6px;flex-shrink:0}
+.tbtn{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;color:var(--ink50);transition:all .2s}
+.tbtn:hover{border-color:var(--rose);color:var(--rose)}
+.tbtn.del:hover{border-color:var(--red);color:var(--red)}
+
+.cl-btns{display:flex;gap:10px;margin-top:20px}
+.btn-primary{flex:1;padding:13px;background:var(--rose);color:#fff;border:none;border-radius:var(--r-sm);font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:var(--rose-dark)}
+.btn-secondary{flex:1;padding:13px;background:transparent;color:var(--ink);border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s}
+.btn-secondary:hover{border-color:var(--rose);color:var(--rose)}
+
+/* ── MAP SCREEN ── */
+.map-search-wrap{position:relative;margin-bottom:18px}
+.map-search{width:100%;padding:12px 16px 12px 42px;border:1.5px solid var(--border);border-radius:var(--r-sm);background:var(--white);font-family:'Noto Sans KR',sans-serif;font-size:14px;color:var(--ink);outline:none;transition:border-color .2s}
+.map-search:focus{border-color:var(--rose-mid)}
+.map-search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink30);font-size:16px;pointer-events:none}
+.map-layout{display:grid;grid-template-columns:1fr 320px;gap:18px}
+.map-area{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);position:relative;height:480px;background:var(--ivory)}
+.map-overlay-info{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.95);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--ink70);box-shadow:var(--shadow-md);backdrop-filter:blur(4px);z-index:10;line-height:1.6}
+.map-controls{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;gap:6px;z-index:10}
+.map-ctrl-btn{width:32px;height:32px;background:var(--white);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--ink70);transition:all .2s;box-shadow:var(--shadow-sm)}
+.map-ctrl-btn:hover{border-color:var(--rose);color:var(--rose)}
+
+/* SVG map pins */
+.pin-wrap{position:absolute;transform:translate(-50%,-100%);cursor:pointer;transition:transform .2s}
+.pin-wrap:hover{transform:translate(-50%,-100%) scale(1.15)}
+.pin-circle{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.pin-num{transform:rotate(45deg);color:#fff;font-size:11px;font-weight:700}
+
+.loc-panel{display:flex;flex-direction:column;gap:0;overflow-y:auto;max-height:480px}
+.loc-panel::-webkit-scrollbar{width:4px}
+.loc-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.loc-filter-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.loc-chip{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);color:var(--ink50);background:transparent;transition:all .2s;display:flex;align-items:center;gap:5px}
+.loc-chip.on{color:#fff;border-color:transparent}
+.loc-chip-dot{width:7px;height:7px;border-radius:50%}
+.loc-card{background:var(--white);border:1px solid var(--border-light);border-radius:10px;padding:14px;margin-bottom:10px;cursor:pointer;transition:all .2s;display:flex;gap:12px;align-items:flex-start}
+.loc-card:hover{border-color:var(--rose-mid);box-shadow:var(--shadow-sm)}
+.loc-card.selected{border-color:var(--rose);background:var(--rose-light)}
+.loc-num-badge{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px}
+.loc-info .loc-name{font-size:14px;font-weight:500;color:var(--ink)}
+.loc-info .loc-addr{font-size:12px;color:var(--ink50);margin-top:2px}
+.loc-info .loc-meta{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.loc-meta-item{font-size:11px;color:var(--ink50);display:flex;align-items:center;gap:3px}
+.loc-route{display:flex;align-items:center;gap:6px;margin-top:8px}
+.route-btn{font-size:11px;color:var(--rose);cursor:pointer;border:1px solid var(--rose-mid);border-radius:6px;padding:3px 9px;background:var(--rose-light);transition:all .2s}
+.route-btn:hover{background:var(--rose);color:#fff}
+
+/* ── MODAL ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(28,21,16,.45);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.modal-bg.open{display:flex}
+.modal{background:var(--white);border-radius:var(--r);padding:30px;width:460px;max-width:92vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:modalIn .2s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-title{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:400;margin-bottom:22px;color:var(--ink)}
+.modal-close{position:absolute;top:0;right:0;width:36px;height:36px;cursor:pointer;font-size:20px;color:var(--ink30);display:flex;align-items:center;justify-content:center;border-radius:50%;transition:all .2s}
+.modal-close:hover{color:var(--ink);background:var(--ivory)}
+.modal-header{position:relative;margin-bottom:22px}
+.modal-header .modal-title{margin-bottom:0}
+.m-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink50);margin-bottom:6px;display:block;margin-top:14px}
+.m-input{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:'Noto Sans KR',sans-serif;font-size:14px;color:var(--ink);background:var(--cream);outline:none;transition:border-color .2s}
+.m-input:focus{border-color:var(--rose-mid);background:var(--white)}
+.m-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A6A60' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.m-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m-actions{display:flex;gap:10px;margin-top:22px}
+.m-cancel{flex:1;padding:12px;border:1.5px solid var(--border);border-radius:var(--r-sm);background:transparent;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:var(--ink50);transition:all .2s}
+.m-cancel:hover{border-color:var(--rose);color:var(--rose)}
+.m-save{flex:1;padding:12px;border:none;border-radius:var(--r-sm);background:var(--rose);color:#fff;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:500;transition:background .2s}
+.m-save:hover{background:var(--rose-dark)}
+
+/* Toast */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:22px;font-size:13px;font-weight:500;opacity:0;transition:all .3s;z-index:999;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Responsive */
+@media(max-width:820px){
+  .home-grid,.map-layout{grid-template-columns:1fr}
+  .person-grid,.cl-stats,.form-row{grid-template-columns:1fr}
+  .hdr{padding:0 16px}
+  .nav{padding:0 16px}
+  .page{padding:20px 14px 60px}
+}
+@media(max-width:480px){
+  .budget-cats{grid-template-columns:1fr 1fr}
+  .dday-row{gap:8px}
+  .dday-tile{min-width:90px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-brand">
+    <div class="hdr-logo">💍</div>
+    <div class="hdr-title">우리의 결혼식 플래너</div>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-couple" onclick="openModal('couple')">
+      <span>🤵</span><span id="groom-name-hdr">민준</span>
+      <span style="color:var(--rose-mid)">♡</span>
+      <span>👰</span><span id="bride-name-hdr">서연</span>
+    </div>
+    <div class="hdr-notif">🔔<div class="notif-dot"></div></div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="ntab on" onclick="goTab('home')">🏠 홈</div>
+  <div class="ntab" onclick="goTab('budget')">💰 예산</div>
+  <div class="ntab" onclick="goTab('checklist')">✅ 체크리스트 <span class="ntab-badge" id="urg-cnt">3</span></div>
+  <div class="ntab" onclick="goTab('map')">📍 지도</div>
+</nav>
+
+<main class="page">
+
+<!-- ══════════ HOME ══════════ -->
+<div class="screen on" id="sc-home">
+  <div class="home-grid">
+    <!-- Left -->
+    <div class="home-col">
+
+      <!-- D-Day -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">D-DAY 카운트다운</div>
+          <button class="card-action" onclick="openModal('dday')">+ 이벤트 추가</button>
+        </div>
+        <div class="dday-row" id="dday-container">
+          <div class="dday-tile main">
+            <div class="dday-ev">결혼식</div>
+            <div class="dday-dt">2026년 7월 15일</div>
+            <div class="dday-num" id="main-dday">D-120</div>
+          </div>
+          <div class="dday-tile">
+            <div class="dday-ev">드레스 피팅</div>
+            <div class="dday-dt">6월 1일</div>
+            <div class="dday-num">D-75</div>
+          </div>
+          <div class="dday-tile">
+            <div class="dday-ev">스튜디오 촬영</div>
+            <div class="dday-dt">5월 15일</div>
+            <div class="dday-num">D-60</div>
+          </div>
+          <div class="dday-plus" onclick="openModal('dday')">
+            <div class="dday-plus-icon">+</div>
+            <div>추가</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Budget Snapshot -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">예산 현황</div>
+          <button class="card-action" onclick="goTab('budget')">상세 보기</button>
+        </div>
+        <div class="budget-label">총 예산</div>
+        <div class="budget-amt">20,000,000 원</div>
+        <div class="bar-wrap">
+          <div class="bar-fill green" id="home-bar" style="width:0%"></div>
+        </div>
+        <div class="budget-meta">
+          <span>사용: <strong>1,290,000 원 (6.5%)</strong></span>
+          <span>잔여: <strong>18,710,000 원</strong></span>
+        </div>
+        <div class="budget-cats">
+          <div class="budget-cat" onclick="goTab('budget')">
+            <div class="bc-label">예식장</div>
+            <div class="bc-amt">5,000,000원</div>
+            <div class="bc-bar"><div class="bc-fill" style="width:50%;background:var(--rose-mid)"></div></div>
+          </div>
+          <div class="budget-cat" onclick="goTab('budget')">
+            <div class="bc-label">스튜디오/촬영</div>
+            <div class="bc-amt">3,500,000원</div>
+            <div class="bc-bar"><div class="bc-fill" style="width:35%;background:var(--gold-mid)"></div></div>
+          </div>
+          <div class="budget-cat" onclick="goTab('budget')">
+            <div class="bc-label">드레스/한복</div>
+            <div class="bc-amt">2,800,000원</div>
+            <div class="bc-bar"><div class="bc-fill" style="width:28%;background:var(--blue)"></div></div>
+          </div>
+          <div class="budget-cat" onclick="goTab('budget')">
+            <div class="bc-label">신혼여행</div>
+            <div class="bc-amt">4,000,000원</div>
+            <div class="bc-bar"><div class="bc-fill" style="width:40%;background:var(--green)"></div></div>
+          </div>
+        </div>
+        <button class="btn-outline" onclick="goTab('budget')">상세 예산 & 재무 현황 보기</button>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="home-col">
+      <!-- Quick Checklist -->
+      <div class="card" style="flex:1">
+        <div class="card-header">
+          <div class="card-title">빠른 체크리스트</div>
+          <button class="card-action" onclick="goTab('checklist')">전체 보기</button>
+        </div>
+        <div id="home-checklist">
+          <div class="qcl-row" onclick="toggleHomeCheck(this)">
+            <div class="chk done"></div><span class="qcl-text done">예식장 예약 및 날짜 확정</span><span class="badge badge-done">완료</span>
+          </div>
+          <div class="qcl-row" onclick="toggleHomeCheck(this)">
+            <div class="chk done"></div><span class="qcl-text done">스튜디오 계약</span><span class="badge badge-done">완료</span>
+          </div>
+          <div class="qcl-row" onclick="toggleHomeCheck(this)">
+            <div class="chk"></div><span class="qcl-text">드레스 피팅 2차</span><span class="badge badge-soon">D-75</span>
+          </div>
+          <div class="qcl-row" onclick="toggleHomeCheck(this)">
+            <div class="chk"></div><span class="qcl-text">청첩장 발송</span><span class="badge badge-urg">긴급</span>
+          </div>
+          <div class="qcl-row" onclick="toggleHomeCheck(this)">
+            <div class="chk"></div><span class="qcl-text">신혼여행 비자 확인</span><span class="badge badge-todo">예정</span>
+          </div>
+          <div class="qcl-row" onclick="toggleHomeCheck(this)">
+            <div class="chk"></div><span class="qcl-text">메이크업 리허설 예약</span><span class="badge badge-todo">예정</span>
+          </div>
+          <div class="qcl-row" onclick="toggleHomeCheck(this)">
+            <div class="chk"></div><span class="qcl-text">결혼반지 최종 수령</span><span class="badge badge-urg">긴급</span>
+          </div>
+        </div>
+        <div class="addrow" onclick="openModal('task')">
+          <span style="font-size:20px;line-height:1">+</span><span>할일 추가</span>
+        </div>
+      </div>
+
+      <!-- Upcoming Events -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">다가오는 일정</div>
+          <button class="card-action" onclick="openModal('event')">+ 일정 추가</button>
+        </div>
+        <div class="ev-timeline">
+          <div class="ev-item">
+            <div class="ev-date-col"><div class="ev-month">MAY</div><div class="ev-day">15</div></div>
+            <div class="ev-dot-col"><div class="ev-dot" style="background:var(--gold-mid)"></div><div class="ev-line"></div></div>
+            <div class="ev-body">
+              <div class="ev-title">스튜디오 야외 촬영</div>
+              <div class="ev-sub">오전 10:00 · 마포구 합정동</div>
+              <div class="ev-tags"><span class="badge badge-todo">촬영</span></div>
+            </div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-date-col"><div class="ev-month">JUN</div><div class="ev-day">1</div></div>
+            <div class="ev-dot-col"><div class="ev-dot" style="background:var(--rose-mid)"></div><div class="ev-line"></div></div>
+            <div class="ev-body">
+              <div class="ev-title">드레스 피팅 2차</div>
+              <div class="ev-sub">오후 2:00 · 청담 브라이덜</div>
+              <div class="ev-tags"><span class="badge badge-soon">드레스</span></div>
+            </div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-date-col"><div class="ev-month">JUN</div><div class="ev-day">15</div></div>
+            <div class="ev-dot-col"><div class="ev-dot" style="background:var(--red)"></div></div>
+            <div class="ev-body">
+              <div class="ev-title">청첩장 발송 마감</div>
+              <div class="ev-sub">양가 부모님 협의 후 확정</div>
+              <div class="ev-tags"><span class="badge badge-urg">긴급</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ BUDGET ══════════ -->
+<div class="screen" id="sc-budget">
+  <div class="sec-title">💰 예산 & 재무 관리</div>
+  <div class="budget-sub-nav">
+    <button class="stab on" onclick="showBPanel(this,'bp-summary')">전체 요약</button>
+    <button class="stab" onclick="showBPanel(this,'bp-bride')">신부 재무</button>
+    <button class="stab" onclick="showBPanel(this,'bp-groom')">신랑 재무</button>
+    <button class="stab" onclick="showBPanel(this,'bp-history')">지출 내역</button>
+  </div>
+
+  <!-- Summary -->
+  <div class="bpanel on" id="bp-summary">
+    <div class="joint-card" onclick="openModal('joint')">
+      <div class="joint-lbl">공동 결혼 계좌</div>
+      <div class="joint-bal">잔액: 2,500,000 원</div>
+      <div class="joint-meta">마지막 업데이트: 2026년 4월 28일 · 자동 연동</div>
+      <div class="joint-row">
+        <div class="joint-side"><div class="joint-side-lbl">신랑 기여</div><div class="joint-side-amt">1,500,000원</div></div>
+        <div class="joint-side"><div class="joint-side-lbl">신부 기여</div><div class="joint-side-amt">1,000,000원</div></div>
+        <div class="joint-side"><div class="joint-side-lbl">이번달 지출</div><div class="joint-side-amt">230,000원</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">총 예산 진행률</div><button class="card-action" onclick="openModal('budget-edit')">예산 수정</button></div>
+      <div class="budget-amt">총 예산: 20,000,000 원</div>
+      <div class="bar-wrap"><div class="bar-fill green" style="width:6.5%"></div></div>
+      <div class="budget-meta"><span>사용: 1,290,000원 (6.5%)</span><span>잔여: 18,710,000원</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
+        <div class="budget-cat">
+          <div class="bc-label">예식장</div><div class="bc-amt">5,000,000원</div>
+          <div class="bc-bar"><div class="bc-fill" style="width:100%;background:var(--rose-mid)"></div></div>
+          <div style="font-size:11px;color:var(--green);margin-top:4px">✓ 계약 완료</div>
+        </div>
+        <div class="budget-cat">
+          <div class="bc-label">스튜디오 / 촬영</div><div class="bc-amt">3,500,000원</div>
+          <div class="bc-bar"><div class="bc-fill" style="width:70%;background:var(--gold-mid)"></div></div>
+          <div style="font-size:11px;color:var(--amber);margin-top:4px">계약금 납부</div>
+        </div>
+        <div class="budget-cat">
+          <div class="bc-label">드레스 / 한복</div><div class="bc-amt">2,800,000원</div>
+          <div class="bc-bar"><div class="bc-fill" style="width:30%;background:var(--blue)"></div></div>
+          <div style="font-size:11px;color:var(--ink50);margin-top:4px">진행 중</div>
+        </div>
+        <div class="budget-cat">
+          <div class="bc-label">메이크업 / 헤어</div><div class="bc-amt">1,200,000원</div>
+          <div class="bc-bar"><div class="bc-fill" style="width:0%;background:var(--green)"></div></div>
+          <div style="font-size:11px;color:var(--ink30);margin-top:4px">미정</div>
+        </div>
+        <div class="budget-cat">
+          <div class="bc-label">청첩장 / 답례품</div><div class="bc-amt">800,000원</div>
+          <div class="bc-bar"><div class="bc-fill" style="width:0%;background:var(--rose-mid)"></div></div>
+          <div style="font-size:11px;color:var(--ink30);margin-top:4px">미정</div>
+        </div>
+        <div class="budget-cat">
+          <div class="bc-label">신혼여행</div><div class="bc-amt">4,000,000원</div>
+          <div class="bc-bar"><div class="bc-fill" style="width:20%;background:var(--green)"></div></div>
+          <div style="font-size:11px;color:var(--ink50);margin-top:4px">항공권 예약 중</div>
+        </div>
+        <div class="budget-cat">
+          <div class="bc-label">결혼반지</div><div class="bc-amt">2,000,000원</div>
+          <div class="bc-bar"><div class="bc-fill" style="width:100%;background:var(--gold-mid)"></div></div>
+          <div style="font-size:11px;color:var(--green);margin-top:4px">✓ 구매 완료</div>
+        </div>
+        <div class="budget-cat">
+          <div class="bc-label">기타 / 예비비</div><div class="bc-amt">700,000원</div>
+          <div class="bc-bar"><div class="bc-fill" style="width:10%;background:var(--ink30)"></div></div>
+          <div style="font-size:11px;color:var(--ink50);margin-top:4px">여유분</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Donut -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">카테고리별 예산 배분</div></div>
+      <div class="chart-wrap">
+        <div class="donut-svg-wrap">
+          <svg width="130" height="130" viewBox="0 0 130 130" style="transform:rotate(-90deg)">
+            <circle fill="none" stroke="var(--ivory2)" stroke-width="16" cx="65" cy="65" r="52"/>
+            <circle fill="none" stroke="#B5685A" stroke-width="16" cx="65" cy="65" r="52" stroke-dasharray="82 245" stroke-dashoffset="0" stroke-linecap="round"/>
+            <circle fill="none" stroke="#A8844A" stroke-width="16" cx="65" cy="65" r="52" stroke-dasharray="54 245" stroke-dashoffset="-82" stroke-linecap="round"/>
+            <circle fill="none" stroke="#3A5FA0" stroke-width="16" cx="65" cy="65" r="52" stroke-dasharray="43 245" stroke-dashoffset="-136" stroke-linecap="round"/>
+            <circle fill="none" stroke="#3E7057" stroke-width="16" cx="65" cy="65" r="52" stroke-dasharray="62 245" stroke-dashoffset="-179" stroke-linecap="round"/>
+            <circle fill="none" stroke="#9E8E85" stroke-width="16" cx="65" cy="65" r="52" stroke-dasharray="4 245" stroke-dashoffset="-241" stroke-linecap="round"/>
+          </svg>
+          <div class="donut-center"><div class="donut-pct">2천만</div><div class="donut-sub">총 예산</div></div>
+        </div>
+        <div class="legend-list">
+          <div class="leg-row"><div class="leg-dot" style="background:#B5685A"></div><span class="leg-label">예식장</span><span class="leg-pct">25%</span><span class="leg-amt">5,000,000원</span></div>
+          <div class="leg-row"><div class="leg-dot" style="background:#A8844A"></div><span class="leg-label">스튜디오/촬영</span><span class="leg-pct">17.5%</span><span class="leg-amt">3,500,000원</span></div>
+          <div class="leg-row"><div class="leg-dot" style="background:#3A5FA0"></div><span class="leg-label">드레스/한복</span><span class="leg-pct">14%</span><span class="leg-amt">2,800,000원</span></div>
+          <div class="leg-row"><div class="leg-dot" style="background:#3E7057"></div><span class="leg-label">신혼여행</span><span class="leg-pct">20%</span><span class="leg-amt">4,000,000원</span></div>
+          <div class="leg-row"><div class="leg-dot" style="background:#9E8E85"></div><span class="leg-label">기타</span><span class="leg-pct">23.5%</span><span class="leg-amt">4,700,000원</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Expense -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">지출 추가</div></div>
+      <div class="exp-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">항목명</label>
+            <input class="form-input" placeholder="예: 드레스 계약금" id="exp-name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">금액 (원)</label>
+            <input class="form-input" type="number" placeholder="0" id="exp-amt">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">카테고리</label>
+            <select class="form-input form-select" id="exp-cat">
+              <option>예식장</option><option>스튜디오/촬영</option><option>드레스/한복</option>
+              <option>메이크업/헤어</option><option>청첩장/답례품</option><option>신혼여행</option>
+              <option>결혼반지</option><option>기타</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">결제자</label>
+            <select class="form-input form-select" id="exp-who">
+              <option>신랑</option><option>신부</option><option>공동</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">날짜</label>
+            <input class="form-input" type="date" id="exp-date">
+          </div>
+          <div class="form-group">
+            <label class="form-label">메모</label>
+            <input class="form-input" placeholder="선택 사항" id="exp-memo">
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:6px" onclick="addExpense()">지출 기록 추가</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bride Panel -->
+  <div class="bpanel" id="bp-bride">
+    <div class="card">
+      <div class="card-header"><div class="card-title">신부 재무 현황</div><button class="card-action" onclick="openModal('person-edit')">정보 수정</button></div>
+      <div class="person-grid" style="grid-template-columns:1fr">
+        <div class="person-card">
+          <div class="person-head">
+            <div class="person-av" style="background:#F5EAE7">👰</div>
+            <div><div class="person-name" id="bride-name-card">이서연</div><div class="person-role">신부</div></div>
+          </div>
+          <div class="person-total-lbl">총 재산</div>
+          <div class="person-total">28,000,000 원</div>
+          <div class="bar-wrap"><div class="bar-fill amber" style="width:60%"></div></div>
+          <div class="budget-meta"><span>결혼 기여 예정: 10,000,000원</span><span>개인 유보: 18,000,000원</span></div>
+          <div class="person-bars">
+            <div class="pb-row"><span class="pb-lbl">현금/통장</span><div class="pb-bar"><div class="pb-fill" style="width:70%;background:var(--gold-mid)"></div></div><span class="pb-amt">19,600,000원</span></div>
+            <div class="pb-row"><span class="pb-lbl">적금</span><div class="pb-bar"><div class="pb-fill" style="width:30%;background:var(--blue)"></div></div><span class="pb-amt">8,400,000원</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">신부 연동 계좌</div><button class="card-action">+ 계좌 추가</button></div>
+      <div class="bank-item"><div class="bank-ico" style="background:#FFE500;color:#3A1D00;font-weight:700">K</div><span class="bank-name">카카오뱅크 **** 2341</span><span class="badge badge-done">연동됨</span></div>
+      <div class="bank-item"><div class="bank-ico" style="background:#0046FF;color:#fff;font-size:11px">신한</div><span class="bank-name">신한카드 **** 8872</span><span class="badge badge-done">연동됨</span></div>
+      <div class="bank-item" style="border-style:dashed;cursor:pointer" onclick="showToast('계좌 연동 기능은 곧 출시됩니다!')"><div class="bank-ico" style="background:var(--ivory);color:var(--ink50)">+</div><span class="bank-name" style="color:var(--ink50)">계좌 / 카드 추가 연동</span></div>
+    </div>
+  </div>
+
+  <!-- Groom Panel -->
+  <div class="bpanel" id="bp-groom">
+    <div class="card">
+      <div class="card-header"><div class="card-title">신랑 재무 현황</div><button class="card-action" onclick="openModal('person-edit')">정보 수정</button></div>
+      <div class="person-card">
+        <div class="person-head">
+          <div class="person-av" style="background:var(--blue-light)">🤵</div>
+          <div><div class="person-name" id="groom-name-card">김민준</div><div class="person-role">신랑</div></div>
+        </div>
+        <div class="person-total-lbl">총 재산</div>
+        <div class="person-total">42,000,000 원</div>
+        <div class="bar-wrap"><div class="bar-fill green" style="width:70%"></div></div>
+        <div class="budget-meta"><span>결혼 기여 예정: 15,000,000원</span><span>개인 유보: 27,000,000원</span></div>
+        <div class="person-bars">
+          <div class="pb-row"><span class="pb-lbl">현금/통장</span><div class="pb-bar"><div class="pb-fill" style="width:60%;background:var(--green)"></div></div><span class="pb-amt">25,200,000원</span></div>
+          <div class="pb-row"><span class="pb-lbl">적금</span><div class="pb-bar"><div class="pb-fill" style="width:40%;background:var(--gold-mid)"></div></div><span class="pb-amt">16,800,000원</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">신랑 연동 계좌</div><button class="card-action">+ 계좌 추가</button></div>
+      <div class="bank-item"><div class="bank-ico" style="background:#008000;color:#fff;font-size:11px">국민</div><span class="bank-name">KB국민은행 **** 5678</span><span class="badge badge-done">연동됨</span></div>
+      <div class="bank-item"><div class="bank-ico" style="background:#FF6600;color:#fff;font-size:10px">하나</div><span class="bank-name">하나카드 **** 3344</span><span class="badge badge-done">연동됨</span></div>
+      <div class="bank-item" style="border-style:dashed;cursor:pointer" onclick="showToast('계좌 연동 기능은 곧 출시됩니다!')"><div class="bank-ico" style="background:var(--ivory);color:var(--ink50)">+</div><span class="bank-name" style="color:var(--ink50)">계좌 / 카드 추가 연동</span></div>
+    </div>
+  </div>
+
+  <!-- History Panel -->
+  <div class="bpanel" id="bp-history">
+    <div class="card">
+      <div class="card-header"><div class="card-title">지출 타임라인</div><span style="font-size:11px;color:var(--ink50)">자동 분류</span></div>
+      <div id="expense-list">
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-mon">APR</div><div class="tl-day">26</div></div>
+          <div class="tl-line-col"><div class="tl-dot2" style="background:var(--rose-mid)"></div><div class="tl-vline"></div></div>
+          <div class="tl-content">
+            <div class="tl-header"><div><div class="tl-ttl">예식장 계약금 (A웨딩홀)</div><div class="tl-desc">공동계좌 · 예식장</div><div class="tl-amount">-1,000,000 원</div></div><span class="tl-ico">🏛</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-mon">APR</div><div class="tl-day">20</div></div>
+          <div class="tl-line-col"><div class="tl-dot2" style="background:var(--gold-mid)"></div><div class="tl-vline"></div></div>
+          <div class="tl-content">
+            <div class="tl-header"><div><div class="tl-ttl">결혼반지 구매 (까르띠에)</div><div class="tl-desc">신랑 카드 · 결혼반지</div><div class="tl-amount">-290,000 원</div></div><span class="tl-ico">💍</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CHECKLIST ══════════ -->
+<div class="screen" id="sc-checklist">
+  <div class="sec-title">✅ 결혼 준비 체크리스트</div>
+  <div class="cl-filter">
+    <button class="filt on" onclick="filterCL(this,'all')">전체</button>
+    <button class="filt" onclick="filterCL(this,'todo')">진행 중</button>
+    <button class="filt" onclick="filterCL(this,'done')">완료</button>
+    <button class="filt" onclick="filterCL(this,'urg')">긴급</button>
+  </div>
+  <div class="cl-stats">
+    <div class="cl-stat"><div class="cl-stat-num" id="stat-total">14</div><div class="cl-stat-label">전체 항목</div></div>
+    <div class="cl-stat done-stat"><div class="cl-stat-num" id="stat-done">3</div><div class="cl-stat-label">완료</div></div>
+    <div class="cl-stat"><div class="cl-stat-num" id="stat-todo">8</div><div class="cl-stat-label">진행 중</div></div>
+    <div class="cl-stat urg-stat"><div class="cl-stat-num" id="stat-urg">3</div><div class="cl-stat-label">긴급</div></div>
+  </div>
+
+  <div id="phase-container">
+    <!-- Phase 1 -->
+    <div class="phase-block" data-phase="1">
+      <div class="phase-hdr" onclick="togglePhase(this)">
+        <span class="phase-icon">📋</span>
+        <span class="phase-name">1단계: 초기 계획 및 예약</span>
+        <span class="phase-progress">1 / 3 완료</span>
+        <span class="phase-chev open">▾</span>
+      </div>
+      <div class="phase-body">
+        <div class="task-row" data-status="done">
+          <div class="task-chk done" onclick="toggleTask(this)"></div>
+          <div class="task-body">
+            <div class="task-name done">예식장 예약 및 날짜 확정</div>
+            <div class="task-meta">
+              <span class="task-meta-item">👫 담당: 둘 다</span>
+              <span class="task-meta-item">📅 완료</span>
+              <span class="task-meta-item">💰 5,000,000원</span>
+            </div>
+            <div class="task-note">A웨딩홀 계약 완료. 잔금 납부일: 2026년 6월 30일</div>
+          </div>
+          <div class="task-actions"><button class="tbtn">✎</button><button class="tbtn del">🗑</button></div>
+        </div>
+        <div class="task-row" data-status="todo">
+          <div class="task-chk" onclick="toggleTask(this)"></div>
+          <div class="task-body">
+            <div class="task-name">사진작가 / 영상팀 계약</div>
+            <div class="task-meta">
+              <span class="task-meta-item">👰 담당: 신부</span>
+              <span class="task-meta-item">📅 D-60</span>
+              <span class="task-meta-item">💰 3,500,000원</span>
+            </div>
+          </div>
+          <div class="task-actions"><button class="tbtn">✎</button><button class="tbtn del">🗑</button></div>
+        </div>
+        <div class="task-row" data-status="urgent">
+          <div class="task-chk" onclick="toggleTask(this)"></div>
+          <div class="task-body">
+            <div class="task-name">하객 명단 작성 및 확정</div>
+            <div class="task-meta">
+              <span class="task-meta-item">👫 담당: 둘 다</span>
+              <span class="task-meta-item">📅 긴급</span>
+            </div>
+          </div>
+          <div class="task-actions"><button class="tbtn">✎</button><button class="tbtn del">🗑</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase-block" data-phase="2">
+      <div class="phase-hdr" onclick="togglePhase(this)">
+        <span class="phase-icon">👗</span>
+        <span class="phase-name">2단계: 의상 & 미용</span>
+        <span class="phase-progress">1 / 3 완료</span>
+        <span class="phase-chev open">▾</span>
+      </div>
+      <div class="phase-body">
+        <div class="task-row" data-status="done">
+          <div class="task-chk done" onclick="toggleTask(this)"></div>
+          <div class="task-body">
+            <div class="task-name done">스튜디오 계약</div>
+            <div class="task-meta">
+              <span class="task-meta-item">👰 담당: 신부</span>
+              <span class="task-meta-item">📅 완료</span>
+              <span class="task-meta-item">💰 2,100,000원</span>
+            </div>
+            <div class="task-note">화이트스튜디오 계약. 촬영일: 2026년 5월 15일</div>
+          </div>
+          <div class="task-actions"><button class="tbtn">✎</button><button class="tbtn del">🗑</button></div>
+        </div>
+        <div class="task-row" data-status="todo">
+          <div class="task-chk" onclick="toggleTask(this)"></div>
+          <div class="task-body">
+            <div class="task-name">드레스 피팅 2차</div>
+            <div class="task-meta">
+              <span class="task-meta-item">👰 담당: 신부</span>
+              <span class="task-meta-item">📅 6월 1일 (D-75)</span>
+              <span class="task-meta-item">💰 2,800,000원</span>
+            </div>
+            <div class="task-note">청담 브라이덜 · 오후 2시 · 허리 수선 필요</div>
+          </div>
+          <div class="task-actions"><button class="tbtn">✎</button><button class="tbtn del">🗑</button></div>
+        </div>
+        <div class="task-row" data-status="todo">
+          <div class="task-chk" onclick="toggleTask(this)"></div>
+          <div class="task-body">
+            <div class="task-name">신랑 정장 / 예복 맞춤</div>
+            <div class="task-meta">
+              <span class="task-meta-item">🤵 담당: 신랑</span>
+              <span class="task-meta-item">📅 6월 5일</span>
+              <span class="task-meta-item">💰 1,200,000원</span>
+            </div>
+          </div>
+          <div class="task-actions"><button class="tbtn">✎</button><button class="tbtn del">🗑</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase-block" data-phase="3">
+      <div class="phase-hdr" onclick="togglePhase(this)">
+        <span class="phase-icon">💌</span>
+        <span class="phase-name">3단계: 청첩장 & 예식 준비</span>
+        <span class="phase-progress">0 / 3 완료</span>
+        <span class="phase-chev open">▾</span>
+      </div>
+      <div class="phase-body">
+        <div class="task-row" data-status="urgent">
+          <div class="task-chk" onclick="toggleTask(this)"></div>
+          <div class="task-body">
+            <div class="task-name">청첩장 제작 및 발송</div>
+            <div class="task-meta">
+              <span class="task-meta-item">👫 담당: 둘 다</span>
+              <span class="task-meta-item">📅 긴급 · 6월 15일 마감</span>
+              <span class="task-meta-item">💰 800,000원</span>
+            </div>
+          </div>
+          <div class="task-actions"><button class="tbtn">✎</button><button class="tbtn del">🗑</button></div>
+        </div>
+        <div class="task-row" data-status="todo">
+          <div class="task-chk" onclick="toggleTask(this)"></div>
+          <div class="task-body">
+            <div class="task-name">식순 확정 및 MC 섭외</div>
+            <div class="task-meta">
+              <span class="task-meta-item">👫 담당: 둘 다</span>
+              <span class="task-meta-item">📅 6월 30일</span>
+            </div>
+          </div>
+          <div class="task-actions"><button class="tbtn">✎</button><button class="tbtn del">🗑</button></div>
+        </div>
+        <div class="task-row" data-status="todo">
+          <div class="task-chk" onclick="toggleTask(this)"></div>
+          <div class="task-body">
+            <div class="task-name">하객 좌석 배치표 작성</div>
+            <div class="task-meta">
+              <span class="task-meta-item">👫 담당: 둘 다</span>
+              <span class="task-meta-item">📅 7월 1일</span>
+            </div>
+          </div>
+          <div class="task-actions"><button class="tbtn">✎</button><button class="tbtn del">🗑</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase-block" data-phase="4">
+      <div class="phase-hdr" onclick="togglePhase(this)">
+        <span class="phase-icon">✈️</span>
+        <span class="phase-name">4단계: 신혼여행</span>
+        <span class="phase-progress">1 / 2 완료</span>
+        <span class="phase-chev open">▾</span>
+      </div>
+      <div class="phase-body">
+        <div class="task-row" data-status="done">
+          <div class="task-chk done" onclick="toggleTask(this)"></div>
+          <div class="task-body">
+            <div class="task-name done">신혼여행 목적지 결정</div>
+            <div class="task-meta">
+              <span class="task-meta-item">👫 담당: 둘 다</span>
+              <span class="task-meta-item">📅 완료</span>
+            </div>
+            <div class="task-note">하와이 (마우이) 확정 · 10박 11일</div>
+          </div>
+          <div class="task-actions"><button class="tbtn">✎</button><button class="tbtn del">🗑</button></div>
+        </div>
+        <div class="task-row" data-status="urgent">
+          <div class="task-chk" onclick="toggleTask(this)"></div>
+          <div class="task-body">
+            <div class="task-name">비자 신청 및 항공권 예약</div>
+            <div class="task-meta">
+              <span class="task-meta-item">🤵 담당: 신랑</span>
+              <span class="task-meta-item">📅 긴급</span>
+              <span class="task-meta-item">💰 4,000,000원</span>
+            </div>
+          </div>
+          <div class="task-actions"><button class="tbtn">✎</button><button class="tbtn del">🗑</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cl-btns">
+    <button class="btn-primary" onclick="openModal('task')">+ 할일 추가</button>
+    <button class="btn-secondary" onclick="openModal('phase')">+ 단계 추가</button>
+  </div>
+</div>
+
+<!-- ══════════ MAP ══════════ -->
+<div class="screen" id="sc-map">
+  <div class="sec-title">📍 장소 & 이동 지도</div>
+  <div class="map-search-wrap">
+    <span class="map-search-ico">🔍</span>
+    <input class="map-search" placeholder="장소 검색..." id="map-search-input" oninput="filterLoc(this.value)">
+  </div>
+  <div class="map-layout">
+    <!-- Map Area -->
+    <div class="map-area" id="map-area">
+      <div class="map-overlay-info">
+        📌 핀을 클릭하면 상세 정보<br>
+        🗺 카카오맵 / 구글맵 연동 예정
+      </div>
+      <div class="map-controls">
+        <div class="map-ctrl-btn" onclick="showToast('확대')">+</div>
+        <div class="map-ctrl-btn" onclick="showToast('축소')">−</div>
+        <div class="map-ctrl-btn" onclick="showToast('내 위치')">◎</div>
+      </div>
+      <!-- Simple SVG Map Background -->
+      <svg width="100%" height="100%" viewBox="0 0 600 480" style="opacity:.25">
+        <rect width="600" height="480" fill="#E8E0D5"/>
+        <rect x="80" y="60" width="440" height="360" fill="#F0EAE0" rx="4"/>
+        <path d="M50 120 Q300 80 550 140" stroke="#D4C8B8" fill="none" stroke-width="18"/>
+        <path d="M100 240 Q280 200 500 260" stroke="#D4C8B8" fill="none" stroke-width="12"/>
+        <path d="M200 50 Q220 240 210 430" stroke="#D4C8B8" fill="none" stroke-width="10"/>
+        <path d="M380 50 Q400 240 390 430" stroke="#D4C8B8" fill="none" stroke-width="10"/>
+        <rect x="130" y="150" width="80" height="60" rx="4" fill="#DDD4C4"/>
+        <rect x="280" y="100" width="100" height="70" rx="4" fill="#DDD4C4"/>
+        <rect x="420" y="200" width="70" height="80" rx="4" fill="#DDD4C4"/>
+        <rect x="150" y="300" width="90" height="50" rx="4" fill="#DDD4C4"/>
+        <rect x="340" y="310" width="120" height="60" rx="4" fill="#DDD4C4"/>
+      </svg>
+      <!-- Pins -->
+      <div class="pin-wrap" style="left:52%;top:38%" onclick="selectLoc(0)" title="예식장">
+        <div class="pin-circle" style="background:#4A7FC0"><span class="pin-num">1</span></div>
+      </div>
+      <div class="pin-wrap" style="left:32%;top:55%" onclick="selectLoc(1)" title="스튜디오">
+        <div class="pin-circle" style="background:#C04040"><span class="pin-num">2</span></div>
+      </div>
+      <div class="pin-wrap" style="left:68%;top:46%" onclick="selectLoc(2)" title="야외 촬영지">
+        <div class="pin-circle" style="background:#3E7057"><span class="pin-num">3</span></div>
+      </div>
+      <div class="pin-wrap" style="left:45%;top:65%" onclick="selectLoc(3)" title="메이크업">
+        <div class="pin-circle" style="background:#A8844A"><span class="pin-num">4</span></div>
+      </div>
+      <div class="pin-wrap" style="left:72%;top:30%" onclick="selectLoc(4)" title="상견례">
+        <div class="pin-circle" style="background:#8B5AAA"><span class="pin-num">5</span></div>
+      </div>
+      <div class="pin-wrap" style="left:25%;top:35%" onclick="selectLoc(5)" title="드레스샵">
+        <div class="pin-circle" style="background:#C0702A"><span class="pin-num">6</span></div>
+      </div>
+    </div>
+
+    <!-- Locations List -->
+    <div>
+      <div class="loc-filter-chips">
+        <div class="loc-chip on" style="background:#4A7FC0" onclick="filterLocCat(this,'all')">전체</div>
+        <div class="loc-chip" onclick="filterLocCat(this,'venue')"><div class="loc-chip-dot" style="background:#4A7FC0"></div>예식장</div>
+        <div class="loc-chip" onclick="filterLocCat(this,'studio')"><div class="loc-chip-dot" style="background:#C04040"></div>촬영</div>
+        <div class="loc-chip" onclick="filterLocCat(this,'beauty')"><div class="loc-chip-dot" style="background:#A8844A"></div>뷰티</div>
+        <div class="loc-chip" onclick="filterLocCat(this,'meet')"><div class="loc-chip-dot" style="background:#8B5AAA"></div>미팅</div>
+      </div>
+
+      <div class="loc-panel" id="loc-list">
+        <div class="loc-card" id="loc-0" data-cat="venue" onclick="selectLoc(0)">
+          <div class="loc-num-badge" style="background:#4A7FC0">1</div>
+          <div class="loc-info">
+            <div class="loc-name">A웨딩홀 (예식장)</div>
+            <div class="loc-addr">서울 강남구 청담동 123-4</div>
+            <div class="loc-meta">
+              <span class="loc-meta-item">📞 02-3344-5566</span>
+              <span class="loc-meta-item">📅 2026.07.15</span>
+            </div>
+            <div class="loc-route">
+              <span class="route-btn" onclick="event.stopPropagation();showToast('카카오맵으로 이동합니다')">🗺 길찾기</span>
+              <span class="route-btn" onclick="event.stopPropagation();showToast('전화 연결 중...')">📞 전화</span>
+            </div>
+          </div>
+        </div>
+        <div class="loc-card" id="loc-1" data-cat="studio" onclick="selectLoc(1)">
+          <div class="loc-num-badge" style="background:#C04040">2</div>
+          <div class="loc-info">
+            <div class="loc-name">화이트스튜디오</div>
+            <div class="loc-addr">서울 마포구 합정동 456-7</div>
+            <div class="loc-meta">
+              <span class="loc-meta-item">📞 02-1122-3344</span>
+              <span class="loc-meta-item">🚗 예식장에서 25분</span>
+            </div>
+            <div class="loc-route">
+              <span class="route-btn" onclick="event.stopPropagation();showToast('카카오맵으로 이동합니다')">🗺 길찾기</span>
+            </div>
+          </div>
+        </div>
+        <div class="loc-card" id="loc-2" data-cat="studio" onclick="selectLoc(2)">
+          <div class="loc-num-badge" style="background:#3E7057">3</div>
+          <div class="loc-info">
+            <div class="loc-name">하늘공원 야외 촬영지</div>
+            <div class="loc-addr">서울 마포구 상암동 하늘공원</div>
+            <div class="loc-meta">
+              <span class="loc-meta-item">🌿 야외</span>
+              <span class="loc-meta-item">🚗 스튜디오에서 10분</span>
+            </div>
+            <div class="loc-route">
+              <span class="route-btn" onclick="event.stopPropagation();showToast('카카오맵으로 이동합니다')">🗺 길찾기</span>
+            </div>
+          </div>
+        </div>
+        <div class="loc-card" id="loc-3" data-cat="beauty" onclick="selectLoc(3)">
+          <div class="loc-num-badge" style="background:#A8844A">4</div>
+          <div class="loc-info">
+            <div class="loc-name">뷰티살롱 (메이크업)</div>
+            <div class="loc-addr">서울 강남구 압구정동 321-1</div>
+            <div class="loc-meta">
+              <span class="loc-meta-item">📞 02-9988-7766</span>
+              <span class="loc-meta-item">🚗 예식장에서 15분</span>
+            </div>
+            <div class="loc-route">
+              <span class="route-btn" onclick="event.stopPropagation();showToast('카카오맵으로 이동합니다')">🗺 길찾기</span>
+            </div>
+          </div>
+        </div>
+        <div class="loc-card" id="loc-4" data-cat="meet" onclick="selectLoc(4)">
+          <div class="loc-num-badge" style="background:#8B5AAA">5</div>
+          <div class="loc-info">
+            <div class="loc-name">더클래식 (상견례 장소)</div>
+            <div class="loc-addr">서울 서초구 반포동 55-2</div>
+            <div class="loc-meta">
+              <span class="loc-meta-item">📞 02-555-1234</span>
+              <span class="loc-meta-item">🚗 예식장에서 15분</span>
+            </div>
+            <div class="loc-route">
+              <span class="route-btn" onclick="event.stopPropagation();showToast('카카오맵으로 이동합니다')">🗺 길찾기</span>
+            </div>
+          </div>
+        </div>
+        <div class="loc-card" id="loc-5" data-cat="beauty" onclick="selectLoc(5)">
+          <div class="loc-num-badge" style="background:#C0702A">6</div>
+          <div class="loc-info">
+            <div class="loc-name">청담 브라이덜 (드레스샵)</div>
+            <div class="loc-addr">서울 강남구 청담동 78-3</div>
+            <div class="loc-meta">
+              <span class="loc-meta-item">📞 02-777-8899</span>
+              <span class="loc-meta-item">🚗 예식장에서 5분</span>
+            </div>
+            <div class="loc-route">
+              <span class="route-btn" onclick="event.stopPropagation();showToast('카카오맵으로 이동합니다')">🗺 길찾기</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:10px" onclick="openModal('loc')">+ 장소 추가</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ══════════ MODALS ══════════ -->
+<!-- Add D-Day -->
+<div class="modal-bg" id="m-dday" onclick="closeModal('dday')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">D-Day 이벤트 추가</div>
+      <div class="modal-close" onclick="closeModal('dday')">✕</div>
+    </div>
+    <label class="m-label">이벤트 이름</label>
+    <input class="m-input" placeholder="예: 메이크업 리허설" id="m-dday-name">
+    <label class="m-label">날짜</label>
+    <input class="m-input" type="date" id="m-dday-date">
+    <label class="m-label">메모 (선택)</label>
+    <input class="m-input" placeholder="예: 강남구 압구정동" id="m-dday-memo">
+    <div class="m-actions">
+      <button class="m-cancel" onclick="closeModal('dday')">취소</button>
+      <button class="m-save" onclick="addDday()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Task -->
+<div class="modal-bg" id="m-task" onclick="closeModal('task')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">할일 추가</div>
+      <div class="modal-close" onclick="closeModal('task')">✕</div>
+    </div>
+    <label class="m-label">할일 이름</label>
+    <input class="m-input" placeholder="예: 부케 꽃집 예약" id="m-task-name">
+    <div class="m-row">
+      <div>
+        <label class="m-label">담당자</label>
+        <select class="m-input m-select" id="m-task-who">
+          <option>둘 다</option><option>신랑</option><option>신부</option>
+        </select>
+      </div>
+      <div>
+        <label class="m-label">단계</label>
+        <select class="m-input m-select" id="m-task-phase">
+          <option>1단계: 초기 계획</option>
+          <option>2단계: 의상 & 미용</option>
+          <option>3단계: 청첩장 & 예식</option>
+          <option>4단계: 신혼여행</option>
+        </select>
+      </div>
+    </div>
+    <div class="m-row">
+      <div>
+        <label class="m-label">마감일</label>
+        <input class="m-input" type="date" id="m-task-due">
+      </div>
+      <div>
+        <label class="m-label">예산 (원)</label>
+        <input class="m-input" type="number" placeholder="0" id="m-task-budget">
+      </div>
+    </div>
+    <label class="m-label">메모</label>
+    <input class="m-input" placeholder="추가 메모..." id="m-task-memo">
+    <div class="m-actions">
+      <button class="m-cancel" onclick="closeModal('task')">취소</button>
+      <button class="m-save" onclick="addTask()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Phase -->
+<div class="modal-bg" id="m-phase" onclick="closeModal('phase')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">단계 추가</div>
+      <div class="modal-close" onclick="closeModal('phase')">✕</div>
+    </div>
+    <label class="m-label">단계 이름</label>
+    <input class="m-input" placeholder="예: 5단계: 가족 & 하객 관리" id="m-phase-name">
+    <label class="m-label">아이콘 (이모지)</label>
+    <input class="m-input" placeholder="예: 👨‍👩‍👧‍👦" id="m-phase-icon">
+    <div class="m-actions">
+      <button class="m-cancel" onclick="closeModal('phase')">취소</button>
+      <button class="m-save" onclick="addPhase()">생성</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Location -->
+<div class="modal-bg" id="m-loc" onclick="closeModal('loc')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">장소 추가</div>
+      <div class="modal-close" onclick="closeModal('loc')">✕</div>
+    </div>
+    <label class="m-label">장소 이름</label>
+    <input class="m-input" placeholder="예: OO 플로리스트" id="m-loc-name">
+    <label class="m-label">주소</label>
+    <input class="m-input" placeholder="서울 강남구..." id="m-loc-addr">
+    <div class="m-row">
+      <div>
+        <label class="m-label">카테고리</label>
+        <select class="m-input m-select" id="m-loc-cat">
+          <option value="venue">예식장</option>
+          <option value="studio">촬영</option>
+          <option value="beauty">뷰티</option>
+          <option value="meet">미팅</option>
+          <option value="other">기타</option>
+        </select>
+      </div>
+      <div>
+        <label class="m-label">연락처</label>
+        <input class="m-input" placeholder="02-XXXX-XXXX" id="m-loc-tel">
+      </div>
+    </div>
+    <label class="m-label">메모</label>
+    <input class="m-input" placeholder="이동 시간, 예약 정보 등" id="m-loc-memo">
+    <div class="m-actions">
+      <button class="m-cancel" onclick="closeModal('loc')">취소</button>
+      <button class="m-save" onclick="addLoc()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Event Modal -->
+<div class="modal-bg" id="m-event" onclick="closeModal('event')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">일정 추가</div>
+      <div class="modal-close" onclick="closeModal('event')">✕</div>
+    </div>
+    <label class="m-label">일정 이름</label>
+    <input class="m-input" placeholder="예: 상견례" id="m-ev-name">
+    <div class="m-row">
+      <div>
+        <label class="m-label">날짜</label>
+        <input class="m-input" type="date" id="m-ev-date">
+      </div>
+      <div>
+        <label class="m-label">시간</label>
+        <input class="m-input" type="time" id="m-ev-time">
+      </div>
+    </div>
+    <label class="m-label">장소</label>
+    <input class="m-input" placeholder="예: 서울 강남구..." id="m-ev-loc">
+    <div class="m-actions">
+      <button class="m-cancel" onclick="closeModal('event')">취소</button>
+      <button class="m-save" onclick="closeModal('event');showToast('일정이 추가되었습니다!')">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Budget Edit -->
+<div class="modal-bg" id="m-budget-edit" onclick="closeModal('budget-edit')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">예산 수정</div>
+      <div class="modal-close" onclick="closeModal('budget-edit')">✕</div>
+    </div>
+    <label class="m-label">총 예산 (원)</label>
+    <input class="m-input" type="number" value="20000000" id="m-total-budget">
+    <label class="m-label">예식장</label>
+    <input class="m-input" type="number" value="5000000">
+    <label class="m-label">스튜디오/촬영</label>
+    <input class="m-input" type="number" value="3500000">
+    <label class="m-label">드레스/한복</label>
+    <input class="m-input" type="number" value="2800000">
+    <label class="m-label">신혼여행</label>
+    <input class="m-input" type="number" value="4000000">
+    <div class="m-actions">
+      <button class="m-cancel" onclick="closeModal('budget-edit')">취소</button>
+      <button class="m-save" onclick="closeModal('budget-edit');showToast('예산이 업데이트되었습니다!')">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Couple Info -->
+<div class="modal-bg" id="m-couple" onclick="closeModal('couple')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">커플 정보</div>
+      <div class="modal-close" onclick="closeModal('couple')">✕</div>
+    </div>
+    <div class="m-row">
+      <div>
+        <label class="m-label">신랑 이름</label>
+        <input class="m-input" id="inp-groom" placeholder="신랑 이름">
+      </div>
+      <div>
+        <label class="m-label">신부 이름</label>
+        <input class="m-input" id="inp-bride" placeholder="신부 이름">
+      </div>
+    </div>
+    <label class="m-label">결혼식 날짜</label>
+    <input class="m-input" type="date" id="inp-wedding-date">
+    <div class="m-actions">
+      <button class="m-cancel" onclick="closeModal('couple')">취소</button>
+      <button class="m-save" onclick="saveCouple()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Joint Account -->
+<div class="modal-bg" id="m-joint" onclick="closeModal('joint')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">공동 계좌 상세</div>
+      <div class="modal-close" onclick="closeModal('joint')">✕</div>
+    </div>
+    <div style="background:var(--cream);border-radius:10px;padding:16px;margin-bottom:16px">
+      <div style="font-size:12px;color:var(--ink50);margin-bottom:4px">공동 잔액</div>
+      <div style="font-family:'Noto Serif KR',serif;font-size:26px">2,500,000 원</div>
+    </div>
+    <label class="m-label">계좌번호</label>
+    <input class="m-input" placeholder="xxx-xxxxx-xx-xxx" id="m-joint-acc">
+    <label class="m-label">은행</label>
+    <select class="m-input m-select">
+      <option>카카오뱅크</option><option>신한은행</option><option>KB국민은행</option><option>하나은행</option><option>우리은행</option>
+    </select>
+    <div class="m-actions">
+      <button class="m-cancel" onclick="closeModal('joint')">닫기</button>
+      <button class="m-save" onclick="closeModal('joint');showToast('계좌가 연동되었습니다!')">연동하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Person Edit -->
+<div class="modal-bg" id="m-person-edit" onclick="closeModal('person-edit')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">재무 정보 수정</div>
+      <div class="modal-close" onclick="closeModal('person-edit')">✕</div>
+    </div>
+    <label class="m-label">총 재산 (원)</label>
+    <input class="m-input" type="number" placeholder="0">
+    <label class="m-label">결혼 기여 예정액 (원)</label>
+    <input class="m-input" type="number" placeholder="0">
+    <div class="m-row">
+      <div>
+        <label class="m-label">현금/통장 (원)</label>
+        <input class="m-input" type="number" placeholder="0">
+      </div>
+      <div>
+        <label class="m-label">적금 (원)</label>
+        <input class="m-input" type="number" placeholder="0">
+      </div>
+    </div>
+    <div class="m-actions">
+      <button class="m-cancel" onclick="closeModal('person-edit')">취소</button>
+      <button class="m-save" onclick="closeModal('person-edit');showToast('재무 정보가 업데이트되었습니다!')">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── State ──
+const state = {
+  groom: '김민준',
+  bride: '이서연',
+  weddingDate: new Date('2026-07-15'),
+  expenses: [],
+  ddayItems: [],
+  tasks: [],
+  locs: []
+};
+
+// ── Tabs ──
+function goTab(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(t => t.classList.remove('on'));
+  document.getElementById('sc-' + id).classList.add('on');
+  const idx = ['home','budget','checklist','map'].indexOf(id);
+  document.querySelectorAll('.ntab')[idx].classList.add('on');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── Budget Panels ──
+function showBPanel(btn, id) {
+  document.querySelectorAll('.stab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.bpanel').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(id).classList.add('on');
+}
+
+// ── Modals ──
+function openModal(id) {
+  document.getElementById('m-' + id).classList.add('open');
+  // Pre-fill couple modal
+  if (id === 'couple') {
+    document.getElementById('inp-groom').value = state.groom;
+    document.getElementById('inp-bride').value = state.bride;
+  }
+}
+function closeModal(id) {
+  document.getElementById('m-' + id).classList.remove('open');
+}
+
+// ── Toast ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// ── Home checklist toggle ──
+function toggleHomeCheck(row) {
+  const chk = row.querySelector('.chk');
+  const txt = row.querySelector('.qcl-text');
+  const badge = row.querySelector('.badge');
+  chk.classList.toggle('done');
+  txt.classList.toggle('done');
+  if (chk.classList.contains('done')) {
+    badge.className = 'badge badge-done';
+    badge.textContent = '완료';
+  } else {
+    badge.className = 'badge badge-todo';
+    badge.textContent = '예정';
+  }
+  updateUrgentCount();
+}
+
+// ── Task toggle ──
+function toggleTask(chk) {
+  chk.classList.toggle('done');
+  const name = chk.closest('.task-row').querySelector('.task-name');
+  name.classList.toggle('done');
+  const row = chk.closest('.task-row');
+  if (chk.classList.contains('done')) {
+    row.dataset.status = 'done';
+    showToast('✅ 완료 처리되었습니다!');
+  } else {
+    row.dataset.status = 'todo';
+  }
+  updateStats();
+}
+
+function updateStats() {
+  const all = document.querySelectorAll('.task-row');
+  const done = document.querySelectorAll('.task-row[data-status="done"]');
+  const todo = document.querySelectorAll('.task-row[data-status="todo"]');
+  const urg = document.querySelectorAll('.task-row[data-status="urgent"]');
+  document.getElementById('stat-total').textContent = all.length;
+  document.getElementById('stat-done').textContent = done.length;
+  document.getElementById('stat-todo').textContent = todo.length;
+  document.getElementById('stat-urg').textContent = urg.length;
+  document.getElementById('urg-cnt').textContent = urg.length;
+}
+
+function updateUrgentCount() {
+  updateStats();
+}
+
+// ── Phase toggle ──
+function togglePhase(hdr) {
+  const body = hdr.nextElementSibling;
+  const chev = hdr.querySelector('.phase-chev');
+  const isOpen = chev.classList.contains('open');
+  body.style.display = isOpen ? 'none' : 'block';
+  chev.classList.toggle('open', !isOpen);
+}
+
+// ── Filter checklist ──
+function filterCL(btn, type) {
+  document.querySelectorAll('.filt').forEach(f => f.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.task-row').forEach(row => {
+    let show = true;
+    if (type === 'todo') show = row.dataset.status === 'todo';
+    else if (type === 'done') show = row.dataset.status === 'done';
+    else if (type === 'urg') show = row.dataset.status === 'urgent';
+    row.style.display = show ? 'flex' : 'none';
+  });
+}
+
+// ── Add D-Day ──
+function addDday() {
+  const name = document.getElementById('m-dday-name').value.trim();
+  const date = document.getElementById('m-dday-date').value;
+  if (!name || !date) { showToast('이름과 날짜를 입력해주세요'); return; }
+  const d = new Date(date);
+  const diff = Math.ceil((d - new Date()) / 86400000);
+  const tile = document.createElement('div');
+  tile.className = 'dday-tile';
+  tile.innerHTML = `<div class="dday-ev">${name}</div>
+    <div class="dday-dt">${d.toLocaleDateString('ko-KR',{month:'long',day:'numeric'})}</div>
+    <div class="dday-num">${diff > 0 ? 'D-' + diff : diff === 0 ? 'D-Day' : 'D+' + Math.abs(diff)}</div>`;
+  const container = document.getElementById('dday-container');
+  container.insertBefore(tile, container.lastElementChild);
+  closeModal('dday');
+  document.getElementById('m-dday-name').value = '';
+  document.getElementById('m-dday-date').value = '';
+  showToast('🗓 D-Day 이벤트가 추가되었습니다!');
+}
+
+// ── Add Task ──
+function addTask() {
+  const name = document.getElementById('m-task-name').value.trim();
+  if (!name) { showToast('할일 이름을 입력해주세요'); return; }
+  const who = document.getElementById('m-task-who').value;
+  const due = document.getElementById('m-task-due').value;
+  const budget = document.getElementById('m-task-budget').value;
+  const memo = document.getElementById('m-task-memo').value;
+  // Add to first phase body for simplicity
+  const phaseBody = document.querySelector('.phase-body');
+  const row = document.createElement('div');
+  row.className = 'task-row';
+  row.dataset.status = 'todo';
+  row.innerHTML = `
+    <div class="task-chk" onclick="toggleTask(this)"></div>
+    <div class="task-body">
+      <div class="task-name">${name}</div>
+      <div class="task-meta">
+        <span class="task-meta-item">👫 ${who}</span>
+        ${due ? `<span class="task-meta-item">📅 ${new Date(due).toLocaleDateString('ko-KR')}</span>` : ''}
+        ${budget ? `<span class="task-meta-item">💰 ${Number(budget).toLocaleString()}원</span>` : ''}
+      </div>
+      ${memo ? `<div class="task-note">${memo}</div>` : ''}
+    </div>
+    <div class="task-actions"><button class="tbtn">✎</button><button class="tbtn del">🗑</button></div>`;
+  phaseBody.appendChild(row);
+  closeModal('task');
+  document.getElementById('m-task-name').value = '';
+  document.getElementById('m-task-due').value = '';
+  document.getElementById('m-task-budget').value = '';
+  document.getElementById('m-task-memo').value = '';
+  showToast('✅ 할일이 추가되었습니다!');
+  updateStats();
+}
+
+// ── Add Phase ──
+function addPhase() {
+  const name = document.getElementById('m-phase-name').value.trim();
+  const icon = document.getElementById('m-phase-icon').value.trim() || '📁';
+  if (!name) { showToast('단계 이름을 입력해주세요'); return; }
+  const container = document.getElementById('phase-container');
+  const num = container.querySelectorAll('.phase-block').length + 1;
+  const block = document.createElement('div');
+  block.className = 'phase-block';
+  block.innerHTML = `
+    <div class="phase-hdr" onclick="togglePhase(this)">
+      <span class="phase-icon">${icon}</span>
+      <span class="phase-name">${name}</span>
+      <span class="phase-progress">0 / 0 완료</span>
+      <span class="phase-chev open">▾</span>
+    </div>
+    <div class="phase-body">
+      <div class="addrow" onclick="openModal('task')" style="padding:16px 18px">
+        <span style="font-size:20px">+</span><span>할일 추가</span>
+      </div>
+    </div>`;
+  container.appendChild(block);
+  // Add to phase select
+  const sel = document.getElementById('m-task-phase');
+  const opt = document.createElement('option');
+  opt.textContent = name;
+  sel.appendChild(opt);
+  closeModal('phase');
+  document.getElementById('m-phase-name').value = '';
+  document.getElementById('m-phase-icon').value = '';
+  showToast('📁 단계가 추가되었습니다!');
+}
+
+// ── Add Expense ──
+function addExpense() {
+  const name = document.getElementById('exp-name').value.trim();
+  const amt = document.getElementById('exp-amt').value;
+  const cat = document.getElementById('exp-cat').value;
+  const who = document.getElementById('exp-who').value;
+  const date = document.getElementById('exp-date').value;
+  const memo = document.getElementById('exp-memo').value;
+  if (!name || !amt) { showToast('항목명과 금액을 입력해주세요'); return; }
+  const list = document.getElementById('expense-list');
+  const d = date ? new Date(date) : new Date();
+  const item = document.createElement('div');
+  item.className = 'tl-item';
+  item.innerHTML = `
+    <div class="tl-date">
+      <div class="tl-mon">${d.toLocaleString('en-US',{month:'short'}).toUpperCase()}</div>
+      <div class="tl-day">${d.getDate()}</div>
+    </div>
+    <div class="tl-line-col"><div class="tl-dot2" style="background:var(--rose-mid)"></div><div class="tl-vline"></div></div>
+    <div class="tl-content">
+      <div class="tl-header">
+        <div>
+          <div class="tl-ttl">${name}</div>
+          <div class="tl-desc">${who} · ${cat}${memo ? ' · ' + memo : ''}</div>
+          <div class="tl-amount">-${Number(amt).toLocaleString()} 원</div>
+        </div>
+        <span class="tl-ico">💳</span>
+      </div>
+    </div>`;
+  list.insertBefore(item, list.firstChild);
+  // Clear
+  ['exp-name','exp-amt','exp-memo','exp-date'].forEach(id => document.getElementById(id).value = '');
+  showToast('💰 지출이 기록되었습니다!');
+}
+
+// ── Add Location ──
+function addLoc() {
+  const name = document.getElementById('m-loc-name').value.trim();
+  const addr = document.getElementById('m-loc-addr').value.trim();
+  const cat = document.getElementById('m-loc-cat').value;
+  const tel = document.getElementById('m-loc-tel').value.trim();
+  const memo = document.getElementById('m-loc-memo').value.trim();
+  if (!name) { showToast('장소 이름을 입력해주세요'); return; }
+  const list = document.getElementById('loc-list');
+  const num = list.querySelectorAll('.loc-card').length + 1;
+  const colors = ['#4A7FC0','#C04040','#3E7057','#A8844A','#8B5AAA','#C0702A'];
+  const color = colors[(num - 1) % colors.length];
+  const card = document.createElement('div');
+  card.className = 'loc-card';
+  card.dataset.cat = cat;
+  card.innerHTML = `
+    <div class="loc-num-badge" style="background:${color}">${num}</div>
+    <div class="loc-info">
+      <div class="loc-name">${name}</div>
+      <div class="loc-addr">${addr || '주소 미입력'}</div>
+      <div class="loc-meta">
+        ${tel ? `<span class="loc-meta-item">📞 ${tel}</span>` : ''}
+        ${memo ? `<span class="loc-meta-item">📝 ${memo}</span>` : ''}
+      </div>
+      <div class="loc-route">
+        <span class="route-btn" onclick="event.stopPropagation();showToast('카카오맵으로 이동합니다')">🗺 길찾기</span>
+        ${tel ? `<span class="route-btn" onclick="event.stopPropagation();showToast('전화 연결 중...')">📞 전화</span>` : ''}
+      </div>
+    </div>`;
+  list.appendChild(card);
+  closeModal('loc');
+  ['m-loc-name','m-loc-addr','m-loc-tel','m-loc-memo'].forEach(id => document.getElementById(id).value = '');
+  showToast('📍 장소가 추가되었습니다!');
+}
+
+// ── Select location ──
+function selectLoc(idx) {
+  document.querySelectorAll('.loc-card').forEach(c => c.classList.remove('selected'));
+  const card = document.getElementById('loc-' + idx);
+  if (card) card.classList.add('selected');
+  showToast('📍 ' + (card ? card.querySelector('.loc-name').textContent : '장소') + ' 선택됨');
+}
+
+// ── Filter locations ──
+function filterLoc(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('.loc-card').forEach(card => {
+    const name = card.querySelector('.loc-name').textContent.toLowerCase();
+    const addr = card.querySelector('.loc-addr').textContent.toLowerCase();
+    card.style.display = (name.includes(q) || addr.includes(q)) ? '' : 'none';
+  });
+}
+
+function filterLocCat(chip, cat) {
+  document.querySelectorAll('.loc-chip').forEach(c => {
+    c.classList.remove('on');
+    c.style.background = '';
+    c.style.color = '';
+  });
+  chip.classList.add('on');
+  if (cat === 'all') {
+    chip.style.background = '#4A7FC0';
+    chip.style.color = '#fff';
+  }
+  document.querySelectorAll('.loc-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+// ── Save couple ──
+function saveCouple() {
+  const g = document.getElementById('inp-groom').value.trim();
+  const b = document.getElementById('inp-bride').value.trim();
+  if (g) { state.groom = g; document.getElementById('groom-name-hdr').textContent = g; document.getElementById('groom-name-card').textContent = g; }
+  if (b) { state.bride = b; document.getElementById('bride-name-hdr').textContent = b; document.getElementById('bride-name-card').textContent = b; }
+  closeModal('couple');
+  showToast('💕 커플 정보가 저장되었습니다!');
+}
+
+// ── D-Day calculator ──
+function calcDday() {
+  const wedding = new Date('2026-07-15');
+  const today = new Date();
+  const diff = Math.ceil((wedding - today) / 86400000);
+  document.getElementById('main-dday').textContent = diff > 0 ? 'D-' + diff : 'D-Day!';
+}
+
+// ── Init ──
+window.addEventListener('DOMContentLoaded', () => {
+  calcDday();
+  setTimeout(() => {
+    document.getElementById('home-bar').style.width = '6.5%';
+  }, 400);
+  updateStats();
+  // Set today's date as default for inputs
+  const today = new Date().toISOString().split('T')[0];
+  const dateInputs = document.querySelectorAll('input[type="date"]');
+  dateInputs.forEach(inp => { if (!inp.value) inp.value = today; });
+});
+
+// ESC key closes modals
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open'));
+  }
+});
+</script>
+</body>  
+</html>
